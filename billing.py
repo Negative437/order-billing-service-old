@@ -19,7 +19,12 @@ class CustomerProfile:
 
 # Усунено Stamp Coupling: замість цілого CustomerProfile – лише місто і вага
 def calculate_delivery_cost(city: str, weight_kg: float) -> float:
-    base_rate = 50.0 if city == "Ivano-Frankivsk" else 110.0
+    if city == "Kyiv":
+        base_rate = 80.0
+    elif city == "Ivano-Frankivsk":
+        base_rate = 50.0
+    else:
+        base_rate = 110.0
     return base_rate + (weight_kg * 15.0)
 
 
